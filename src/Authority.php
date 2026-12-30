@@ -16,7 +16,7 @@ class Authority
             return $this->users[$user];
         }
 
-        // Flarum 2.0.0 may preload only visible groups for API output. Never
+        // Flarum may preload only visible groups for API output. Never
         // derive authority from that presentation-filtered relationship.
         $principal = $user->newInstance([], $user->exists);
         $principal->setRawAttributes($user->getAttributes(), true);

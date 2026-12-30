@@ -4,7 +4,7 @@
 
 A [Flarum](https://flarum.org) extension that gives discussion authors administrator-controlled permissions in their own discussions.
 
-Requires Flarum **2.0.0 or later** and PHP **8.3 or later**.
+Requires Flarum **2.1 or later** and PHP **8.3 or later**.
 
 ## Features
 
@@ -14,7 +14,7 @@ Requires Flarum **2.0.0 or later** and PHP **8.3 or later**.
 - Protect selected groups from author moderation. Administrators are exempt automatically.
 - Offer an author-only reply mode for journals, progress logs and similar discussions.
 - Optionally restrict author permissions using FoF Moderator Warnings points.
-- Integrate with Flarum Lock and Audit.
+- Integrate with Flarum Lock, Audit, Tags, and FoF Moderator Warnings.
 
 ## Installation
 
@@ -29,6 +29,9 @@ Enable **Author Moderation** in the administration panel.
 Use the extension's **Permissions** tab to choose which groups receive each author
 capability. Member groups receive no additional permissions automatically. Existing
 staff permissions remain unchanged.
+
+The settings page uses Flarum 2.1's native tabbed layout with unsaved-change
+indicators, **Reset Settings**, and Admin Global Search support.
 
 In **Moderation**, choose whether authors may restore content hidden by someone
 else. By default, they can only restore content they hid themselves. Hiding uses
@@ -52,6 +55,7 @@ without erasing the saved mode.
 | [Flarum Lock](https://github.com/flarum/lock) | Allow authors to lock and unlock their own discussions, including locks placed by staff. As in core, users who can manage a lock can reply in the locked discussion. |
 | [FoF Moderator Warnings](https://github.com/FriendsOfFlarum/moderator-warnings) | Set an optional active warning-point threshold in **Eligibility**. Additional author permissions are unavailable at or above the threshold. Retracted warnings do not count. |
 | [Flarum Audit](https://github.com/flarum/audit) | Record author-only mode changes alongside the existing moderation audit records. |
+| [Flarum Tags](https://github.com/flarum/tags) | Scope author moderation permissions per restricted tag through Flarum's tag permission system. |
 
 The warning-point condition defaults to off and is not applied while Moderator
 Warnings is disabled or absent.

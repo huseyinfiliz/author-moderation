@@ -38,6 +38,12 @@
                 "flarum/tags",
                 "fof/moderator-warnings"
             ],
+            "database-support": [
+                "mysql",
+                "mariadb",
+                "sqlite",
+                "pgsql"
+            ],
             "icon": {
                 "name": "fas fa-user-shield",
                 "color": "#fff",
@@ -100,5 +106,11 @@
         "flarum/audit": "^2.0",
         "flarum/tags": "^2.0",
         "flarum/phpstan": "^2.1"
+    },
+    "suggest": {
+        "flarum/audit": "Record author-only reply mode changes alongside standard moderation audit logs.",
+        "flarum/lock": "Allow authors to lock and unlock their own discussions with a separate permission.",
+        "flarum/tags": "Scope author moderation permissions per restricted tag.",
+        "fof/moderator-warnings": "Optionally restrict author permissions when active warning points reach the threshold."
     }
 }

@@ -1,13 +1,17 @@
-import ExtensionPage from 'flarum/admin/components/ExtensionPage';
+import type { SaveSubmitEvent } from 'flarum/admin/components/AdminPage';
+import ExtensionPage, { type ExtensionPageAttrs } from 'flarum/admin/components/ExtensionPage';
+import type { TabItem } from 'flarum/common/components/Tabs';
+import type ItemList from 'flarum/common/utils/ItemList';
 import type Mithril from 'mithril';
-type Tab = 'moderation' | 'author_only' | 'eligibility' | 'permissions' | 'integrations';
 export default class AuthorModerationPage extends ExtensionPage {
-    activeTab: Tab;
-    sections(vnode: Mithril.VnodeDOM): import("flarum/common/utils/ItemList").default<unknown>;
-    content(): JSX.Element;
-    moderationSettings(): any[];
-    authorOnlySettings(): any[];
-    eligibilitySettings(): any[];
-    integrations(): JSX.Element;
+    oninit(vnode: Mithril.Vnode<ExtensionPageAttrs, this>): void;
+    unsavedTabs(): Set<string>;
+    saveSettings(e: SaveSubmitEvent): Promise<void>;
+    pageTabItems(): ItemList<TabItem>;
+    pageTabContent(tab: string, vnode: Mithril.VnodeDOM<ExtensionPageAttrs, this>): Mithril.Children;
+    moderationTab(): Mithril.Children;
+    authorOnlyTab(): Mithril.Children;
+    eligibilityTab(): Mithril.Children;
+    integrationsTab(): Mithril.Children;
+    resetAuthorModerationSettingsButton(): Mithril.Children;
 }
-export {};

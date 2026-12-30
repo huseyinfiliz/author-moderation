@@ -14,4 +14,6 @@ jobs:
       frontend_directory: ./js
       backend_directory: .
       js_package_manager: yarn
+      cache_dependency_path: ./js/yarn.lock
+      node_version: 24
       main_git_branch: 2.x
