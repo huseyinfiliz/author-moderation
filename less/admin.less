@@ -1,63 +1,326 @@
-.AuthorModerationPage {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
+// Author Moderation Admin Panel Styles
+// Follows the Bump, Rewind, Pick'em, and Language Detection Flarum 2.1 admin design:
+// native ExtensionPage segmented pill tabs and bordered SettingsSection cards with
+// logical properties for RTL mirroring and light/dark theme support.
 
-  &-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    margin-bottom: 24px;
-    border-radius: 8px;
-    background: var(--control-bg);
+@am-admin-radius: 8px;
+@am-admin-radius-sm: 6px;
+@am-admin-transition: 150ms;
 
-    > .Button {
-      background: transparent;
-      border-radius: 6px;
-      color: var(--muted-color);
+@am-info-color: #3b82f6;
+@am-warning-color: #d97706;
+@am-success-color: #1f7a45;
 
-      &.active {
+.huseyinfiliz-author-moderation-Page {
+  // Native Flarum 2.1 ExtensionPage segmented pill tabs
+  .ExtensionPage-tabs {
+    .Tabs-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      margin-block-end: 16px;
+      border-radius: @am-admin-radius;
+      background: var(--control-bg);
+      overflow-x: visible;
+
+      > .Button.Tabs-tab {
+        border: 0;
+        border-block-end: 0;
+        border-radius: @am-admin-radius-sm;
+        padding: 8px 16px;
+        background: transparent;
+        color: var(--muted-color);
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: none;
+        transition:
+          background @am-admin-transition ease,
+          color @am-admin-transition ease;
+
+        &:hover:not(:disabled) {
+          color: var(--text-color);
+          background: var(--body-bg);
+        }
+
+        &[active] {
+          color: var(--primary-color);
+          --button-color: var(--primary-color);
+          --link-color: var(--primary-color);
+          background: var(--body-bg);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+          font-weight: 700;
+        }
+      }
+    }
+
+    .Tabs-divider {
+      display: none;
+    }
+
+    .Tabs-content {
+      padding-block-start: 0;
+    }
+
+    .ExtensionPage-permissions {
+      overflow-x: visible;
+      padding: 24px;
+      border: 1px solid var(--control-bg);
+      border-radius: @am-admin-radius;
+      background: var(--body-bg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  // Bordered SettingsSection cards
+  .ExtensionPage-settings {
+    padding: 0 0 16px;
+
+    .AdminPage-settingsForm--sectioned > .Form-body,
+    .AuthorModerationPage-sections {
+      --gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+
+      > .SettingsSection,
+      > .SettingsSection:first-child {
+        width: 100%;
+        max-width: none;
+        --settings-section-body-max-width: none;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 24px;
+        border: 1px solid var(--control-bg);
+        border-radius: @am-admin-radius;
         background: var(--body-bg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      > .Form-controls {
+        position: static;
+        border-block-start: 0;
+        padding: 4px 0 0;
+        margin-block-start: 0;
+        background: transparent;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-self: flex-start;
+      }
+    }
+
+    .SettingsSection {
+      &-header {
+        max-width: none;
+      }
+
+      &-title {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      &-icon {
         color: var(--primary-color);
-        box-shadow: 0 1px 3px fade(#000, 12%);
+      }
+
+      &-body {
+        max-width: none;
+
+        .Form-group {
+          max-width: 680px;
+          margin-block-end: 0;
+        }
+
+        input[type='number'] {
+          max-width: 180px;
+        }
+
+        .helpText {
+          word-break: break-word;
+          line-height: 1.55;
+        }
       }
     }
   }
 
-  &-content {
-    padding: 24px;
-    background: var(--body-bg);
-    border: 1px solid var(--control-bg);
-    border-radius: 8px;
-
-    h3 { margin-top: 0; }
-    .helpText { line-height: 1.6; }
-  }
-
-  &-notice {
-    padding: 12px;
-    background: var(--control-bg);
-    border-radius: 6px;
-  }
-
-  &-permissions {
-    overflow-x: auto;
-    padding-bottom: 25vh;
-  }
-
-  &-integration {
+  .AuthorModerationPage-callout {
     display: flex;
-    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid fade(@am-info-color, 22%);
+    border-inline-start: 3px solid @am-info-color;
+    border-radius: @am-admin-radius-sm;
+    background: fade(@am-info-color, 8%);
+    color: var(--text-color);
+    font-size: 13px;
+    line-height: 1.55;
+
+    p {
+      margin: 0;
+    }
+
+    &Icon {
+      margin-block-start: 2px;
+      color: @am-info-color;
+      flex-shrink: 0;
+    }
+
+    &--spaced {
+      margin-block-end: 16px;
+    }
+
+    &--warning {
+      border-color: fade(@am-warning-color, 28%);
+      border-inline-start-color: @am-warning-color;
+      background: fade(@am-warning-color, 10%);
+
+      .AuthorModerationPage-calloutIcon {
+        color: @am-warning-color;
+      }
+    }
+  }
+
+  .AuthorModerationPage-permissionsGrid {
+    overflow-x: auto;
+    padding-block-end: 25vh;
+  }
+
+  .AuthorModerationPage-integrations {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .AuthorModerationPage-integration {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+
+    &:not(:last-child) {
+      border-block-end: 1px solid var(--control-bg);
+    }
+  }
+
+  .AuthorModerationPage-integrationInfo {
+    display: flex;
+    align-items: flex-start;
     gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--control-bg);
+    min-width: 0;
+  }
+
+  .AuthorModerationPage-integrationIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: @am-admin-radius-sm;
+    background: fade(@primary-color, 10%);
+    color: var(--primary-color);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .AuthorModerationPage-integrationText {
+    min-width: 0;
+
+    strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .helpText {
+      margin: 2px 0 0;
+    }
+  }
+
+  .AuthorModerationPage-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &--enabled {
+      color: @am-success-color;
+      background: fade(@am-success-color, 12%);
+    }
+
+    &--disabled {
+      color: var(--muted-color);
+      background: var(--control-bg);
+    }
   }
 
   @media @phone {
-    padding: 12px;
-    &-tabs { display: flex; }
-    &-content { padding: 16px; }
+    .ExtensionPage-tabs {
+      .Tabs-nav {
+        display: flex;
+        width: 100%;
+
+        > .Button.Tabs-tab {
+          flex: 1 1 auto;
+          justify-content: center;
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+      }
+
+      .ExtensionPage-permissions {
+        padding: 16px;
+      }
+    }
+
+    .ExtensionPage-settings {
+      .AdminPage-settingsForm--sectioned > .Form-body,
+      .AuthorModerationPage-sections {
+        > .SettingsSection,
+        > .SettingsSection:first-child {
+          padding: 16px;
+        }
+      }
+    }
+
+    .AuthorModerationPage-integration {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+}
+
+[data-theme^='dark'] .huseyinfiliz-author-moderation-Page {
+  .AuthorModerationPage-callout {
+    border-color: fade(#60a5fa, 28%);
+    border-inline-start-color: #60a5fa;
+    background: fade(#60a5fa, 12%);
+
+    .AuthorModerationPage-calloutIcon {
+      color: #60a5fa;
+    }
+
+    &--warning {
+      border-color: fade(#fbbf24, 30%);
+      border-inline-start-color: #fbbf24;
+      background: fade(#fbbf24, 12%);
+
+      .AuthorModerationPage-calloutIcon {
+        color: #fbbf24;
+      }
+    }
+  }
+
+  .AuthorModerationPage-status--enabled {
+    color: #4ade80;
+    background: fade(#4ade80, 14%);
   }
 }
