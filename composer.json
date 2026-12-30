@@ -14,7 +14,7 @@
     },
     "require": {
         "php": "^8.3",
-        "flarum/core": "^2.0.0"
+        "flarum/core": "^2.1"
     },
     "authors": [
         {
@@ -94,11 +94,11 @@
         "analyse:phpstan": "Run PHPStan static analysis."
     },
     "require-dev": {
-        "flarum/testing": "^2.0.0",
+        "flarum/testing": "^2.1",
         "fof/moderator-warnings": "^2.0",
         "flarum/lock": "^2.0",
         "flarum/audit": "^2.0",
         "flarum/tags": "^2.0",
-        "flarum/phpstan": "^2.0.0"
+        "flarum/phpstan": "^2.1"
     }
 }
