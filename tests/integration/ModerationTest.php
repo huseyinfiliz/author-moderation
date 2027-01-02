@@ -129,10 +129,11 @@ class ModerationTest extends TestCase
 
         $this->assertSame(['1', '2', '4'], array_column($discussions[1]['relationships']['posts']['data'], 'id'));
         $this->assertSame(['5'], array_column($discussions[2]['relationships']['posts']['data'], 'id'));
-        $queries = array_filter($db->getQueryLog(), function ($entry) {
+        $prefix = $db->getTablePrefix();
+        $queries = array_filter($db->getQueryLog(), function ($entry) use ($prefix) {
             $sql = str_replace(['"', '`'], '', $entry['query']);
 
-            return str_contains($sql, 'from posts ') && str_contains($sql, 'order by posts.number');
+            return str_contains($sql, "from {$prefix}posts ") && str_contains($sql, "order by {$prefix}posts.number");
         });
         $this->assertCount(1, $queries);
     }
