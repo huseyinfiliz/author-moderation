@@ -3,7 +3,10 @@
 namespace HuseyinFiliz\AuthorModeration\Tests\Integration;
 
 use Carbon\Carbon;
+use Flarum\Api\Resource\DiscussionResource;
+use Flarum\Api\Schema\Relationship\ToMany;
 use Flarum\Discussion\Discussion;
+use Flarum\Extend;
 use Flarum\Post\Post;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\User\User;
@@ -105,6 +108,33 @@ class ModerationTest extends TestCase
         $this->assertNotNull(Post::findOrFail(2)->hidden_at);
         $this->assertRejected($this->send($this->request('DELETE', '/api/posts/2', ['authenticatedAs' => 2])));
         $this->assertRejected($this->update('posts', 1, ['isHidden' => true]));
+    }
+
+    #[Test]
+    public function author_post_linkage_is_batched_across_discussions(): void
+    {
+        // Core normally omits linkage on the index. Simulate an extension requesting it.
+        $this->extend((new Extend\ApiResource(DiscussionResource::class))
+            ->field('posts', fn (ToMany $field) => $field->withLinkage()));
+        $this->grant('authorModerationHidePosts');
+        $db = $this->database();
+        $db->table('discussions')->where('id', 2)->update(['user_id' => 2]);
+        $db->table('posts')->whereIn('id', [2, 5])->update(['hidden_at' => Carbon::now(), 'hidden_user_id' => 1]);
+        $db->table('posts')->where('id', 3)->update(['is_private' => true]);
+
+        $db->enableQueryLog();
+        $response = $this->send($this->request('GET', '/api/discussions', ['authenticatedAs' => 2]));
+        $this->assertSuccess($response);
+        $discussions = array_column(json_decode((string) $response->getBody(), true)['data'], null, 'id');
+
+        $this->assertSame(['1', '2', '4'], array_column($discussions[1]['relationships']['posts']['data'], 'id'));
+        $this->assertSame(['5'], array_column($discussions[2]['relationships']['posts']['data'], 'id'));
+        $queries = array_filter($db->getQueryLog(), function ($entry) {
+            $sql = str_replace(['"', '`'], '', $entry['query']);
+
+            return str_contains($sql, 'from posts ') && str_contains($sql, 'order by posts.number');
+        });
+        $this->assertCount(1, $queries);
     }
 
     #[Test]
